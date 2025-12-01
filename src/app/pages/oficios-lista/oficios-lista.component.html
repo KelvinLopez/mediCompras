@@ -1,0 +1,161 @@
+<div
+  class="max-w-5xl mx-auto mt-6 p-4 bg-white rounded-lg shadow border border-gray-200"
+>
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-lg font-semibold text-gray-800">Oficios registrados</h2>
+
+    <a
+      routerLink="/registrar-oficio"
+      class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm"
+    >
+      + Nuevo oficio
+    </a>
+  </div>
+
+  <!-- 🔍 Buscador -->
+  <div class="mb-3 flex justify-end">
+    <input
+      type="text"
+      class="border rounded px-2 py-1 text-sm w-64"
+      placeholder="Buscar por N° oficio o proveedor..."
+      (input)="busqueda = $any($event.target).value"
+    />
+  </div>
+
+  <div *ngIf="cargando" class="text-sm text-gray-500">Cargando oficios...</div>
+
+  <div
+    *ngIf="!cargando && oficiosFiltrados.length === 0"
+    class="text-sm text-gray-500"
+  >
+    No hay oficios que coincidan con la búsqueda.
+  </div>
+
+  <table
+    *ngIf="!cargando && oficiosFiltrados.length > 0"
+    class="w-full text-xs sm:text-sm border"
+  >
+    <thead class="bg-gray-100">
+      <tr>
+        <th
+          class="border px-2 py-1 cursor-pointer select-none text-center"
+          (click)="ordenarPor('numero')"
+        >
+          N° Oficio
+          <span class="ml-1 text-[10px]">{{ iconoOrden("numero") }}</span>
+        </th>
+
+        <th
+          class="border px-2 py-1 cursor-pointer select-none text-center"
+          (click)="ordenarPor('ff')"
+        >
+          FF
+          <span class="ml-1 text-[10px]">{{ iconoOrden("ff") }}</span>
+        </th>
+
+        <th
+          class="border px-2 py-1 cursor-pointer select-none text-center"
+          (click)="ordenarPor('meta')"
+        >
+          Meta
+          <span class="ml-1 text-[10px]">{{ iconoOrden("meta") }}</span>
+        </th>
+
+        <th
+          class="border px-2 py-1 cursor-pointer select-none text-center"
+          (click)="ordenarPor('fechaSolicitud')"
+        >
+          Fecha solicitud
+          <span class="ml-1 text-[10px]">
+            {{ iconoOrden("fechaSolicitud") }}
+          </span>
+        </th>
+
+        <th
+          class="border px-2 py-1 cursor-pointer select-none text-center"
+          (click)="ordenarPor('proveedor')"
+        >
+          Proveedor
+          <span class="ml-1 text-[10px]">{{ iconoOrden("proveedor") }}</span>
+        </th>
+
+        <th
+          class="border px-2 py-1 cursor-pointer select-none text-center"
+          (click)="ordenarPor('ocNumero')"
+        >
+          N° OC
+          <span class="ml-1 text-[10px]">{{ iconoOrden("ocNumero") }}</span>
+        </th>
+
+        <th
+          class="border px-2 py-1 cursor-pointer select-none text-center"
+          (click)="ordenarPor('ocFecha')"
+        >
+          Fecha OC
+          <span class="ml-1 text-[10px]">{{ iconoOrden("ocFecha") }}</span>
+        </th>
+
+        <th class="border px-2 py-1 text-center">Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let o of oficiosFiltrados">
+        <td class="border px-2 py-1 font-semibold text-center">
+          {{ o.numero }}
+        </td>
+        <td class="border px-2 py-1 text-center">{{ o.ff }}</td>
+        <td class="border px-2 py-1 text-center">{{ o.meta }}</td>
+
+        <td class="border px-2 py-1 text-center">
+          {{
+            o.fechaSolicitud ? (o.fechaSolicitud | date : "dd/MM/yyyy") : "—"
+          }}
+        </td>
+
+        <td
+          class="border px-2 py-1 text-center"
+          [class.text-gray-400]="!o.proveedor"
+        >
+          {{ o.proveedor || "⏳Pendiente" }}
+        </td>
+
+        <td
+          class="border px-2 py-1 text-center"
+          [class.text-gray-400]="!o.ocNumero"
+        >
+          {{ o.ocNumero || "⏳Pendiente" }}
+        </td>
+
+        <td
+          class="border px-2 py-1 text-center"
+          [class.text-gray-400]="!o.ocFecha"
+        >
+          {{ o.ocFecha ? (o.ocFecha | date : "dd/MM/yyyy") : "⏳Pendiente" }}
+        </td>
+
+        <td class="border px-2 py-1 text-center space-x-3">
+          <!-- Editar datos del oficio + OC -->
+          <a
+            (click)="modalOc.abrir(o)"
+            class="text-green-600 hover:text-green-800 cursor-pointer"
+            title="Editar Cabecera / OC"
+          >
+            <i class="fa-regular fa-pen-to-square"></i>
+          </a>
+
+          <!-- Ver productos -->
+          <a
+            [routerLink]="['/oficios', o.id, 'productos']"
+            class="text-yellow-600 hover:text-yellow-800"
+            title="Ver Productos"
+          >
+            <i class="fa-solid fa-list-ul"></i>
+          </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-modal-oc #modalOc (updated)="cargarOficios()"></app-modal-oc>
+</div>

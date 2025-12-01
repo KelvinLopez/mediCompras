@@ -1,0 +1,118 @@
+<div
+  *ngIf="visible"
+  class="fixed inset-0 bg-black/40 flex items-center justify-center z-50"
+>
+  <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-4">
+    <h3 class="text-lg font-semibold text-gray-800 mb-3">
+      Editar oficio / Orden de compra
+    </h3>
+
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="space-y-3">
+      <!-- N° Oficio -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          N° Oficio
+        </label>
+        <input
+          type="number"
+          formControlName="numero"
+          class="w-full border rounded px-2 py-1 text-sm"
+        />
+      </div>
+
+      <!-- FF -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"> FF </label>
+        <select
+          formControlName="ff"
+          class="w-full border rounded px-2 py-1 text-sm"
+        >
+          <option value="" disabled>Seleccione...</option>
+          <option *ngFor="let ff of ffOptions" [value]="ff">
+            {{ ff }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Meta -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Meta
+        </label>
+        <input
+          type="number"
+          formControlName="meta"
+          class="w-full border rounded px-2 py-1 text-sm"
+        />
+      </div>
+
+      <!-- Fecha solicitud -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Fecha solicitud
+        </label>
+        <input
+          type="date"
+          formControlName="fechaSolicitud"
+          class="w-full border rounded px-2 py-1 text-sm"
+        />
+      </div>
+
+      <hr class="my-2" />
+
+      <!-- Proveedor -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Proveedor
+        </label>
+        <input
+          type="text"
+          formControlName="proveedor"
+          class="w-full border rounded px-2 py-1 text-sm"
+        />
+      </div>
+
+      <!-- N° OC -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          N° OC
+        </label>
+        <input
+          type="number"
+          formControlName="ocNumero"
+          class="w-full border rounded px-2 py-1 text-sm"
+        />
+      </div>
+
+      <!-- Fecha OC -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Fecha OC
+        </label>
+        <input
+          type="date"
+          formControlName="ocFecha"
+          class="w-full border rounded px-2 py-1 text-sm"
+        />
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button
+          type="button"
+          class="px-3 py-1 text-sm rounded border border-gray-300 text-gray-700 hover:bg-gray-50"
+          (click)="cerrar()"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="submit"
+          class="px-3 py-1 text-sm rounded bg-green-600 text-white hover:bg-green-700"
+          [disabled]="form.invalid"
+        >
+          Guardar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

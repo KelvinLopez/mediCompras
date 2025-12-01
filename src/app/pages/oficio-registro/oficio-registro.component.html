@@ -1,0 +1,65 @@
+<div
+  class="max-w-xl mx-auto p-6 shadow-lg rounded-lg bg-white mt-8 border border-gray-200"
+>
+  <h2 class="text-xl font-bold text-gray-700 mb-4">Registrar Oficio</h2>
+
+  <form (ngSubmit)="guardar()" [formGroup]="formulario" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium text-gray-600">N° Oficio</label>
+      <input
+        formControlName="numero"
+        type="number"
+        class="w-full border rounded p-2 text-sm"
+        required
+      />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-600"
+        >Fuente de Financiamiento (FF)</label
+      >
+      <select
+        formControlName="ff"
+        class="w-full border rounded p-2 text-sm"
+        required
+      >
+        <option value="" disabled selected>Seleccione...</option>
+        <option value="DT">DT</option>
+        <option value="RDR">RDR</option>
+        <option value="RO">RO</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-600">Meta</label>
+      <select
+        formControlName="meta"
+        class="w-full border rounded p-2 text-sm"
+        required
+      >
+        <option value="" disabled selected>Seleccione...</option>
+        <option value="140">140</option>
+        <option value="165">165</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-600"
+        >Fecha Solicitud</label
+      >
+      <input
+        type="date"
+        formControlName="fechaSolicitud"
+        class="w-full border rounded p-2 text-sm"
+        required
+      />
+    </div>
+
+    <button
+      type="submit"
+      class="w-full bg-blue-600 hover:bg-blue-700 text-white p-2 rounded font-semibold text-sm"
+    >
+      Guardar Oficio
+    </button>
+  </form>
+</div>
